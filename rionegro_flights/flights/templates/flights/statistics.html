@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Statistics</title>
+</head>
+<body>
+    <h1>Flight Statistics</h1>
+    <h2>National Flights</h2>
+    <p>Total National Flights: {{ national_flight_count }}</p>
+    <p>Average Price of National Flights: {{ average_national_price }}</p>
+
+    <h2>International Flights</h2>
+    <p>Total International Flights: {{ international_flight_count }}</p>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

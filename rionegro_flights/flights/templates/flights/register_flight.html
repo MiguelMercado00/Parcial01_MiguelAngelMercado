@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Flight</title>
+</head>
+<body>
+    <h1>Register a New Flight</h1>
+    <form method="POST" action="{% url 'register_flight' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register Flight</button>
+    </form>
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

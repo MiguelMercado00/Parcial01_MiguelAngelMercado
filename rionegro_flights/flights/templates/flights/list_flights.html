@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Flights</title>
+    <link rel="stylesheet" href="{% static 'flights/styles.css' %}">
+</head>
+<body>
+    <h1>Registered Flights</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for flight in flights %}
+            <tr>
+                <td>{{ flight.id }}</td>
+                <td>
+                    {% if flight.flight_type == "International" %}
+                        <strong>{{ flight.name }}</strong>
+                    {% else %}
+                        {{ flight.name }}
+                    {% endif %}
+                </td>
+                <td>{{ flight.flight_type }}</td>
+                <td style="{% if flight.flight_type == 'National' %}color:blue;{% endif %}">
+                    ${{ flight.price|floatformat:2 }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No flights registered.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'register_flight' %}">Register a new flight</a>
+    <a href="{% url 'statistics' %}">View Flight Statistics</a>
+    <a href="{% url 'home' %}">Home</a>
+</body>
+</html>
